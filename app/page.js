@@ -1,0 +1,130 @@
+import data from "@/data/chat.json";
+import Nav from "@/components/Nav";
+import Hero from "@/components/Hero";
+import Footer from "@/components/Footer";
+import { Section } from "@/components/Section";
+import SummaryGrid from "@/components/SummaryGrid";
+import RankingSection from "@/components/RankingSection";
+import InactiveSection from "@/components/InactiveSection";
+import FormatsSection from "@/components/FormatsSection";
+import PeaksSection from "@/components/PeaksSection";
+
+const nf = new Intl.NumberFormat("ru-RU");
+
+export default function Page() {
+  const { summary, ranking, formats, peaks, meta } = data;
+
+  const top = ranking[0];
+  const topShare = ((top.count / summary.messages) * 100).toFixed(1);
+  const core = ranking.filter((r) => r.count >= 4000);
+  const coreShare = (
+    (core.reduce((a, r) => a + r.count, 0) / summary.messages) *
+    100
+  ).toFixed(0);
+  const text = formats.find((f) => f.key === "textOnly");
+
+  const quiet = ranking
+    .filter((p) => !p.isBot && !/Удал[её]нный аккаунт/i.test(p.name))
+    .sort((a, b) => a.count - b.count || a.last.localeCompare(b.last))
+    .filter((p) => p.count <= 20);
+  const quietSingle = quiet.filter((p) => p.count === 1).length;
+  const quietSum = quiet.reduce((a, p) => a + p.count, 0);
+
+  return (
+    <>
+      <Nav />
+
+      <Hero summary={summary} meta={meta} />
+
+      <main className="wrap">
+        <Section
+          id="summary"
+          index="01"
+          eyebrow="Общая сводка"
+          title="Двенадцать месяцев разговора в цифрах"
+          lead={
+            <>
+              Чат прожил {nf.format(summary.spanDays)} дней — и почти каждый из
+              них что-то происходило: без единого сообщения прошло всего{" "}
+              {summary.idleDays} дня. В среднем это{" "}
+              {nf.format(summary.avgPerDay)} сообщений в сутки.
+            </>
+          }
+        >
+          <SummaryGrid summary={summary} />
+        </Section>
+
+        <Section
+          id="ranking"
+          index="02"
+          eyebrow="Все участники"
+          title="Рейтинг активности по сообщениям"
+          lead={
+            <>
+              Все {ranking.length} участников, которые написали хотя бы одно
+              сообщение. Первое место — {top.name} с {nf.format(top.count)}{" "}
+              сообщениями, это {topShare}% всей переписки. Ядро из {core.length}{" "}
+              человек даёт {coreShare}% всех сообщений чата.
+            </>
+          }
+        >
+          <RankingSection ranking={ranking} />
+        </Section>
+
+        <Section
+          id="quiet"
+          index="03"
+          eyebrow="Наименее активные"
+          title="Кто почти не оставил следа"
+          lead={
+            <>
+              {quietSingle} участников написали за весь год ровно одно сообщение и
+              исчезли, ещё {quiet.length} не вышли за пределы двадцати. Вместе это{" "}
+              {nf.format(quietSum)} сообщений — капля в океане из{" "}
+              {nf.format(summary.messages)}. Ниже — их последнее слово в чате.
+            </>
+          }
+        >
+          <InactiveSection quiet={quiet} summary={summary} />
+        </Section>
+
+        <Section
+          id="formats"
+          index="04"
+          eyebrow="Форматы контента"
+          title="Из чего состоит разговор"
+          lead={
+            <>
+              {text.pct}% сообщений — обычный текст без вложений. На фото,
+              видео, голосовые и стикеры приходится оставшаяся десятая часть, но
+              именно она задаёт лицо чата: {nf.format(summary.photoFilesTotal)}{" "}
+              фотографий и {nf.format(peaks.busiestHour.count)} сообщений в один
+              только пиковый час.
+            </>
+          }
+        >
+          <FormatsSection formats={formats} summary={summary} />
+        </Section>
+
+        <Section
+          id="peaks"
+          index="05"
+          eyebrow="Пики активности"
+          title="Ритм: когда здесь говорят"
+          lead={
+            <>
+              Самое активное время — {peaks.busiestHour.label}: в среднем{" "}
+              {peaks.busiestHour.count} сообщений суммарно за все дни. Самый
+              громкий день истории — {peaks.top3[0].label} (
+              {nf.format(peaks.top3[0].count)} сообщений).
+            </>
+          }
+        >
+          <PeaksSection peaks={peaks} />
+        </Section>
+      </main>
+
+      <Footer meta={meta} summary={summary} />
+    </>
+  );
+}

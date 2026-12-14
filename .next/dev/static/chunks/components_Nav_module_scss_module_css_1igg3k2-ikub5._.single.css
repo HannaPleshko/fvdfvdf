@@ -1,0 +1,105 @@
+/* [project]/components/Nav.module.scss.module.css [app-client] (css) */
+.Nav-module-scss-module__13yC3a__nav {
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px);
+  backdrop-filter: saturate(1.2) blur(10px);
+  border-bottom: 1px solid var(--rule-strong);
+  position: sticky;
+  top: 0;
+}
+
+.Nav-module-scss-module__13yC3a__inner {
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  height: 52px;
+  display: flex;
+}
+
+.Nav-module-scss-module__13yC3a__brand {
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.Nav-module-scss-module__13yC3a__brand em {
+  font-size: 12px;
+  font-style: normal;
+}
+
+.Nav-module-scss-module__13yC3a__links {
+  align-items: center;
+  gap: 4px;
+  display: flex;
+}
+
+.Nav-module-scss-module__13yC3a__link {
+  font-family: var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid #0000;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  font-size: 11px;
+  text-decoration: none;
+  transition: color .15s, border-color .15s, background .15s;
+  display: inline-flex;
+}
+
+.Nav-module-scss-module__13yC3a__link:hover {
+  color: var(--accent);
+  border-color: var(--rule-strong);
+  background: var(--surface);
+}
+
+.Nav-module-scss-module__13yC3a__linkNum {
+  color: var(--faint);
+  font-size: 10px;
+}
+
+@media (max-width: 720px) {
+  .Nav-module-scss-module__13yC3a__links {
+    gap: 0;
+  }
+
+  .Nav-module-scss-module__13yC3a__link {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+  .Nav-module-scss-module__13yC3a__linkNum {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .Nav-module-scss-module__13yC3a__inner {
+    flex-wrap: wrap;
+    gap: 2px 0;
+    height: auto;
+    padding: 7px 0;
+  }
+
+  .Nav-module-scss-module__13yC3a__brand {
+    flex: 100%;
+    font-size: 13px;
+  }
+
+  .Nav-module-scss-module__13yC3a__links {
+    flex: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .Nav-module-scss-module__13yC3a__link {
+    letter-spacing: .03em;
+    padding: 6px 5px;
+    font-size: 9.5px;
+  }
+}
+
+/*# sourceMappingURL=components_Nav_module_scss_module_css_1igg3k2-ikub5._.single.css.map*/

@@ -1,0 +1,118 @@
+/* [project]/components/Section.module.scss.module.css [app-client] (css) */
+.Section-module-scss-module__-mlm7q__section {
+  border-top: 1px solid var(--rule-strong);
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 40px;
+  padding: 76px 0 0;
+  display: grid;
+  position: relative;
+}
+
+.Section-module-scss-module__-mlm7q__rail {
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 6px;
+  display: flex;
+}
+
+.Section-module-scss-module__-mlm7q__index {
+  font-family: var(--mono);
+  letter-spacing: .06em;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.Section-module-scss-module__-mlm7q__railLine {
+  background: var(--accent);
+  width: 34px;
+  height: 1px;
+}
+
+.Section-module-scss-module__-mlm7q__eyebrow {
+  font-family: var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  max-width: 140px;
+  font-size: 10.5px;
+}
+
+.Section-module-scss-module__-mlm7q__body {
+  min-width: 0;
+}
+
+.Section-module-scss-module__-mlm7q__head {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 34px;
+  display: grid;
+}
+
+.Section-module-scss-module__-mlm7q__title {
+  font-family: var(--serif);
+  letter-spacing: -.015em;
+  max-width: 22ch;
+  font-size: clamp(30px, 4.1vw, 46px);
+  font-weight: 400;
+  line-height: 1.06;
+}
+
+.Section-module-scss-module__-mlm7q__lead {
+  max-width: 68ch;
+  color: var(--ink-soft);
+  font-size: 16.5px;
+}
+
+.Section-module-scss-module__-mlm7q__aside {
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .Section-module-scss-module__-mlm7q__section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 54px;
+  }
+
+  .Section-module-scss-module__-mlm7q__rail {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .Section-module-scss-module__-mlm7q__head {
+    padding-bottom: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .Section-module-scss-module__-mlm7q__section {
+    gap: 14px;
+    padding-top: 40px;
+  }
+
+  .Section-module-scss-module__-mlm7q__rail {
+    gap: 10px;
+  }
+
+  .Section-module-scss-module__-mlm7q__eyebrow {
+    max-width: none;
+  }
+
+  .Section-module-scss-module__-mlm7q__head {
+    gap: 10px;
+    padding-bottom: 20px;
+  }
+
+  .Section-module-scss-module__-mlm7q__title {
+    max-width: none;
+    font-size: clamp(26px, 7.6vw, 46px);
+  }
+
+  .Section-module-scss-module__-mlm7q__lead {
+    font-size: 15.5px;
+  }
+}
+
+/*# sourceMappingURL=components_Section_module_scss_module_css_1igg3k2-ikub5._.single.css.map*/

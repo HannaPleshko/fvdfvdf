@@ -1,0 +1,186 @@
+/* [project]/components/InactiveSection.module.scss.module.css [app-client] (css) */
+.InactiveSection-module-scss-module__Jds8KW__grid {
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  align-items: start;
+  gap: 48px;
+  display: grid;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__list {
+  border-top: 1px solid var(--rule-strong);
+  flex-direction: column;
+  display: flex;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__row {
+  border-bottom: 1px solid var(--rule);
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  display: grid;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__rank {
+  font-family: var(--mono);
+  letter-spacing: .04em;
+  color: var(--faint);
+  padding-top: 3px;
+  font-size: 10.5px;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__body {
+  min-width: 0;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__head {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  display: flex;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__name {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__count {
+  font-family: var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 10.5px;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__quote {
+  border-left: 2px solid var(--accent);
+  font-family: var(--serif);
+  color: var(--ink-soft);
+  margin-top: 9px;
+  padding-left: 14px;
+  font-size: 16.5px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__media {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__meta {
+  font-family: var(--mono);
+  letter-spacing: .03em;
+  color: var(--faint);
+  margin-top: 8px;
+  font-size: 10.5px;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__side {
+  flex-direction: column;
+  gap: 22px;
+  display: flex;
+  position: sticky;
+  top: 24px;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 22px;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__cardTitle {
+  font-family: var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__cardBig {
+  font-family: var(--serif);
+  letter-spacing: -.03em;
+  color: var(--ink);
+  margin: 6px 0 14px;
+  font-size: 64px;
+  line-height: .9;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__cardNote {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__cardNote b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__cardRows {
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 18px;
+  display: flex;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__cardRows li {
+  color: var(--ink-soft);
+  border-top: 1px solid var(--rule);
+  align-items: center;
+  gap: 8px;
+  padding-top: 9px;
+  font-size: 13px;
+  display: flex;
+}
+
+.InactiveSection-module-scss-module__Jds8KW__cardRows b {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .InactiveSection-module-scss-module__Jds8KW__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .InactiveSection-module-scss-module__Jds8KW__side {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .InactiveSection-module-scss-module__Jds8KW__row {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .InactiveSection-module-scss-module__Jds8KW__rank {
+    padding-top: 2px;
+  }
+
+  .InactiveSection-module-scss-module__Jds8KW__name {
+    font-size: 15px;
+  }
+
+  .InactiveSection-module-scss-module__Jds8KW__quote {
+    margin-top: 8px;
+    padding-left: 11px;
+    font-size: 15.5px;
+  }
+
+  .InactiveSection-module-scss-module__Jds8KW__card {
+    padding: 18px;
+  }
+
+  .InactiveSection-module-scss-module__Jds8KW__cardBig {
+    font-size: 52px;
+  }
+}
+
+/*# sourceMappingURL=components_InactiveSection_module_scss_module_css_1igg3k2-ikub5._.single.css.map*/

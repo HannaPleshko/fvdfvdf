@@ -1,0 +1,372 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.block {
+  min-width: 0;
+}
+
+.cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 22px;
+}
+
+.capTitle {
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+.capNote {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ---- месяцы ---- */
+.monthly {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 250px;
+}
+
+.col {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.colValue {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.colTrack {
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+}
+
+.colBar {
+  width: 100%;
+  background: linear-gradient(180deg, var(--ink) 0%, #4a4238 100%);
+  min-height: 2px;
+  transition: background 0.15s ease;
+}
+
+.col:hover .colBar {
+  background: var(--accent);
+}
+
+.col:hover .colValue {
+  color: var(--accent);
+}
+
+.colLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.colLabel em {
+  font-style: normal;
+  color: var(--faint);
+  margin-left: 3px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+/* ---- часы ---- */
+.hours {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 200px;
+}
+
+.hcol {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.hTrack {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hBar {
+  width: 100%;
+  background: var(--ink-soft);
+  min-height: 2px;
+}
+
+.hcol:hover .hBar {
+  background: var(--accent);
+}
+
+.hcolPeak .hBar {
+  background: var(--accent);
+}
+
+.hLabel {
+  font-size: 9.5px;
+  color: var(--faint);
+  text-align: center;
+  height: 12px;
+}
+
+/* ---- дни недели ---- */
+.dow {
+  display: flex;
+  flex-direction: column;
+}
+
+.dowRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 62px 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dowRow:last-child {
+  border-bottom: 0;
+}
+
+.dowLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.dowTrack {
+  height: 10px;
+  background: var(--bg-deep);
+}
+
+.dowBar {
+  display: block;
+  height: 100%;
+  background: var(--ink-soft);
+}
+
+.dowBarPeak {
+  background: var(--accent);
+}
+
+.dowValue {
+  text-align: right;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.dowPct {
+  text-align: right;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---- дни ---- */
+.days {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.blockPodium {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 24px;
+}
+
+.blockPodium .cap {
+  padding-bottom: 12px;
+}
+
+.podium {
+  display: flex;
+  flex-direction: column;
+}
+
+.podiumItem {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.podiumItem:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.podiumPlace {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.podiumValue {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.podiumDate {
+  grid-column: 2 / 4;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.podiumDate em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.top10 {
+  display: flex;
+  flex-direction: column;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 90px 58px;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px dotted var(--rule-strong);
+}
+
+.topRow:last-child {
+  border-bottom: 0;
+}
+
+.topRank {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.topDate {
+  font-size: 14.5px;
+}
+
+.topWd {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.topCount {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .two,
+  .days {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .monthly {
+    height: 190px;
+    gap: 3px;
+  }
+  .colValue {
+    display: none;
+  }
+  .dowPct {
+    display: none;
+  }
+  .dowRow {
+    grid-template-columns: 26px minmax(0, 1fr) 56px;
+  }
+  .topRow {
+    grid-template-columns: 26px minmax(0, 1fr) 54px;
+  }
+  .topWd {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    gap: 30px;
+  }
+  .cap {
+    gap: 6px;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .capNote {
+    text-align: left;
+  }
+  .monthly {
+    height: 150px;
+    gap: 2px;
+  }
+  .colLabel {
+    font-size: 9px;
+  }
+  .colLabel em {
+    display: none;
+  }
+  .hours {
+    height: 140px;
+    gap: 2px;
+  }
+  .blockPodium {
+    padding: 16px;
+  }
+  .podiumValue {
+    font-size: 28px;
+  }
+  .topDate {
+    font-size: 13.5px;
+  }
+}
