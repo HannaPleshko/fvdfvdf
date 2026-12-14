@@ -13,8 +13,8 @@ const EXPORT_DIR =
   path.join(projectRoot, '..', 'ChatExport_Детки 🌿 весна 2026 РБ');
 const OUT = path.join(projectRoot, 'data', 'chat.json');
 // для участников с небольшим числом сообщений сохраняем полную историю —
-// она нужна секции «Кто почти не оставил следа»
-const HISTORY_LIMIT = 40;
+// она нужна секции «Кто почти не оставил следа» и карточке участника
+const HISTORY_LIMIT = 500;
 
 const MONTHS = { 'января':1,'февраля':2,'марта':3,'апреля':4,'мая':5,'июня':6,'июля':7,'августа':8,'сентября':9,'октября':10,'ноября':11,'декабря':12 };
 const MGEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -28,7 +28,14 @@ const stripTags = (s) => s.replace(/<[^>]+>/g, ' ')
   .replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 
-const cut = (t, n = 220) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t);
+const cut = (t, n = 220) => {
+  if (t.length <= n) return t;
+  let s = t.slice(0, n - 1);
+  // не разрываем суррогатную пару (эмодзи), иначе JSON содержит одиночный суррогат
+  const last = s.charCodeAt(s.length - 1);
+  if (last >= 0xd800 && last <= 0xdbff) s = s.slice(0, -1);
+  return s.trimEnd() + '…';
+};
 const MEDIA_LABELS = [
   ['voice', 'голосовое сообщение'], ['round', 'видео-кружочек'], ['sticker', 'стикер'],
   ['video', 'видео'], ['gif', 'GIF'], ['photo', 'фото'], ['file', 'документ'],

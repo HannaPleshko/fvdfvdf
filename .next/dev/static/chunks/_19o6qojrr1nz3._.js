@@ -357,38 +357,73 @@ const SORTS = [
         label: "по появлению"
     }
 ];
+const PER_PAGE = [
+    {
+        v: 10,
+        l: "10"
+    },
+    {
+        v: 25,
+        l: "25"
+    },
+    {
+        v: 50,
+        l: "50"
+    },
+    {
+        v: 100,
+        l: "100"
+    },
+    {
+        v: Infinity,
+        l: "все"
+    }
+];
 function RankingSection({ ranking }) {
     _s();
     const [query, setQuery] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("");
     const [sort, setSort] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("messages");
+    const [dir, setDir] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])("desc");
+    const [perPage, setPerPage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(25);
+    const [page, setPage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(1);
     const max = ranking[0]?.count ?? 1;
-    const rows = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
-        "RankingSection.useMemo[rows]": ()=>{
+    const filtered = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
+        "RankingSection.useMemo[filtered]": ()=>{
             const q = query.trim().toLowerCase();
-            const filtered = q ? ranking.filter({
-                "RankingSection.useMemo[rows]": (r)=>r.name.toLowerCase().includes(q)
-            }["RankingSection.useMemo[rows]"]) : ranking.slice();
-            if (sort === "name") {
-                filtered.sort({
-                    "RankingSection.useMemo[rows]": (a, b)=>a.name.localeCompare(b.name, "ru")
-                }["RankingSection.useMemo[rows]"]);
-            } else if (sort === "joined") {
-                filtered.sort({
-                    "RankingSection.useMemo[rows]": (a, b)=>a.first.localeCompare(b.first)
-                }["RankingSection.useMemo[rows]"]);
-            } else {
-                filtered.sort({
-                    "RankingSection.useMemo[rows]": (a, b)=>b.count - a.count
-                }["RankingSection.useMemo[rows]"]);
-            }
-            return filtered;
+            const base = q ? ranking.filter({
+                "RankingSection.useMemo[filtered]": (r)=>r.name.toLowerCase().includes(q)
+            }["RankingSection.useMemo[filtered]"]) : ranking.slice();
+            const cmp = {
+                messages: {
+                    "RankingSection.useMemo[filtered]": (a, b)=>a.count - b.count
+                }["RankingSection.useMemo[filtered]"],
+                name: {
+                    "RankingSection.useMemo[filtered]": (a, b)=>a.name.localeCompare(b.name, "ru")
+                }["RankingSection.useMemo[filtered]"],
+                joined: {
+                    "RankingSection.useMemo[filtered]": (a, b)=>a.first.localeCompare(b.first)
+                }["RankingSection.useMemo[filtered]"]
+            }[sort];
+            base.sort(cmp);
+            if (dir === "desc") base.reverse();
+            return base;
         }
-    }["RankingSection.useMemo[rows]"], [
+    }["RankingSection.useMemo[filtered]"], [
         ranking,
         query,
-        sort
+        sort,
+        dir
     ]);
-    const shares = rows.reduce((acc, r)=>acc + r.count, 0);
+    const total = filtered.length;
+    const pageSize = perPage === Infinity ? total || 1 : perPage;
+    const pages = Math.max(1, Math.ceil(total / pageSize));
+    const current = Math.min(page, pages);
+    const start = (current - 1) * pageSize;
+    const from = total === 0 ? 0 : start + 1;
+    const to = Math.min(current * pageSize, total);
+    const rows = filtered.slice(start, to);
+    const shares = filtered.reduce((a, r)=>a + r.count, 0);
+    const reset = ()=>setPage(1);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].wrap,
         children: [
@@ -399,125 +434,228 @@ function RankingSection({ ranking }) {
                         className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].search,
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].searchLabel,
+                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].groupLabel,
                                 children: "Найти участника"
                             }, void 0, false, {
                                 fileName: "[project]/components/RankingSection.jsx",
-                                lineNumber: 41,
+                                lineNumber: 62,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                 type: "search",
                                 value: query,
-                                onChange: (e)=>setQuery(e.target.value),
+                                onChange: (e)=>{
+                                    setQuery(e.target.value);
+                                    reset();
+                                },
                                 placeholder: "имя…",
                                 className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].input
                             }, void 0, false, {
                                 fileName: "[project]/components/RankingSection.jsx",
-                                lineNumber: 42,
+                                lineNumber: 63,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/RankingSection.jsx",
-                        lineNumber: 40,
+                        lineNumber: 61,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].sorts,
+                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].filters,
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].sortLabel,
-                                children: "сортировка"
-                            }, void 0, false, {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].group,
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].groupLabel,
+                                        children: "сортировка"
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/RankingSection.jsx",
+                                        lineNumber: 77,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btnRow,
+                                        role: "group",
+                                        "aria-label": "Поле сортировки",
+                                        children: SORTS.map((o)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                type: "button",
+                                                onClick: ()=>{
+                                                    setSort(o.key);
+                                                    reset();
+                                                },
+                                                className: sort === o.key ? `${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btn} ${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btnOn}` : __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btn,
+                                                "aria-pressed": sort === o.key,
+                                                children: o.label
+                                            }, o.key, false, {
+                                                fileName: "[project]/components/RankingSection.jsx",
+                                                lineNumber: 80,
+                                                columnNumber: 17
+                                            }, this))
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/RankingSection.jsx",
+                                        lineNumber: 78,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
                                 fileName: "[project]/components/RankingSection.jsx",
-                                lineNumber: 52,
+                                lineNumber: 76,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].sortBtns,
-                                role: "group",
-                                children: SORTS.map((o)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        type: "button",
-                                        onClick: ()=>setSort(o.key),
-                                        className: sort === o.key ? `${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].sortBtn} ${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].sortBtnOn}` : __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].sortBtn,
-                                        "aria-pressed": sort === o.key,
-                                        children: o.label
-                                    }, o.key, false, {
+                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].group,
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].groupLabel,
+                                        children: "порядок"
+                                    }, void 0, false, {
                                         fileName: "[project]/components/RankingSection.jsx",
-                                        lineNumber: 55,
-                                        columnNumber: 15
-                                    }, this))
-                            }, void 0, false, {
+                                        lineNumber: 97,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btnRow,
+                                        role: "group",
+                                        "aria-label": "Направление сортировки",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                type: "button",
+                                                onClick: ()=>{
+                                                    setDir("asc");
+                                                    reset();
+                                                },
+                                                className: dir === "asc" ? `${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btn} ${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btnOn}` : __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btn,
+                                                "aria-pressed": dir === "asc",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].arrow,
+                                                        children: "↑"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/components/RankingSection.jsx",
+                                                        lineNumber: 108,
+                                                        columnNumber: 17
+                                                    }, this),
+                                                    " по возрастанию"
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/components/RankingSection.jsx",
+                                                lineNumber: 99,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                type: "button",
+                                                onClick: ()=>{
+                                                    setDir("desc");
+                                                    reset();
+                                                },
+                                                className: dir === "desc" ? `${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btn} ${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btnOn}` : __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btn,
+                                                "aria-pressed": dir === "desc",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].arrow,
+                                                        children: "↓"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/components/RankingSection.jsx",
+                                                        lineNumber: 119,
+                                                        columnNumber: 17
+                                                    }, this),
+                                                    " по убыванию"
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/components/RankingSection.jsx",
+                                                lineNumber: 110,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/components/RankingSection.jsx",
+                                        lineNumber: 98,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
                                 fileName: "[project]/components/RankingSection.jsx",
-                                lineNumber: 53,
+                                lineNumber: 96,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/RankingSection.jsx",
-                        lineNumber: 51,
+                        lineNumber: 75,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/RankingSection.jsx",
-                lineNumber: 39,
+                lineNumber: 60,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].counters,
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                        children: [
-                            "показано ",
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("b", {
-                                className: "num",
-                                children: rows.length
-                            }, void 0, false, {
-                                fileName: "[project]/components/RankingSection.jsx",
-                                lineNumber: 71,
-                                columnNumber: 20
-                            }, this),
-                            " из",
-                            " ",
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("b", {
-                                className: "num",
-                                children: ranking.length
-                            }, void 0, false, {
-                                fileName: "[project]/components/RankingSection.jsx",
-                                lineNumber: 72,
-                                columnNumber: 11
-                            }, this),
-                            " участников"
-                        ]
-                    }, void 0, true, {
+                        children: total === 0 ? "ничего не найдено" : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                            children: [
+                                "показано ",
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("b", {
+                                    className: "num",
+                                    children: [
+                                        from,
+                                        "–",
+                                        to
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/RankingSection.jsx",
+                                    lineNumber: 132,
+                                    columnNumber: 24
+                                }, this),
+                                " из",
+                                " ",
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("b", {
+                                    className: "num",
+                                    children: total
+                                }, void 0, false, {
+                                    fileName: "[project]/components/RankingSection.jsx",
+                                    lineNumber: 133,
+                                    columnNumber: 15
+                                }, this),
+                                " участников"
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/RankingSection.jsx",
+                            lineNumber: 131,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
                         fileName: "[project]/components/RankingSection.jsx",
-                        lineNumber: 70,
+                        lineNumber: 127,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                         children: [
-                            "их суммарный вклад — ",
+                            "суммарный вклад отобранных —",
+                            " ",
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("b", {
                                 className: "num",
                                 children: nf.format(shares)
                             }, void 0, false, {
                                 fileName: "[project]/components/RankingSection.jsx",
-                                lineNumber: 75,
-                                columnNumber: 32
+                                lineNumber: 139,
+                                columnNumber: 11
                             }, this),
                             " сообщений"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/RankingSection.jsx",
-                        lineNumber: 74,
+                        lineNumber: 137,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/RankingSection.jsx",
-                lineNumber: 69,
+                lineNumber: 126,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ol", {
@@ -531,7 +669,7 @@ function RankingSection({ ranking }) {
                                     children: String(r.rank).padStart(2, "0")
                                 }, void 0, false, {
                                     fileName: "[project]/components/RankingSection.jsx",
-                                    lineNumber: 82,
+                                    lineNumber: 146,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -546,13 +684,13 @@ function RankingSection({ ranking }) {
                                                     children: "бот"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/RankingSection.jsx",
-                                                    lineNumber: 89,
+                                                    lineNumber: 153,
                                                     columnNumber: 28
                                                 }, this) : null
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/RankingSection.jsx",
-                                            lineNumber: 87,
+                                            lineNumber: 151,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -564,13 +702,13 @@ function RankingSection({ ranking }) {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/RankingSection.jsx",
-                                            lineNumber: 91,
+                                            lineNumber: 155,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/RankingSection.jsx",
-                                    lineNumber: 86,
+                                    lineNumber: 150,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -583,12 +721,12 @@ function RankingSection({ ranking }) {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/components/RankingSection.jsx",
-                                        lineNumber: 98,
+                                        lineNumber: 162,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/RankingSection.jsx",
-                                    lineNumber: 97,
+                                    lineNumber: 161,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -596,13 +734,13 @@ function RankingSection({ ranking }) {
                                     children: nf.format(r.count)
                                 }, void 0, false, {
                                     fileName: "[project]/components/RankingSection.jsx",
-                                    lineNumber: 104,
+                                    lineNumber: 168,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, r.key + r.name, true, {
                             fileName: "[project]/components/RankingSection.jsx",
-                            lineNumber: 81,
+                            lineNumber: 145,
                             columnNumber: 11
                         }, this)),
                     rows.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
@@ -610,23 +748,119 @@ function RankingSection({ ranking }) {
                         children: "Никого не найдено — попробуйте другое имя."
                     }, void 0, false, {
                         fileName: "[project]/components/RankingSection.jsx",
-                        lineNumber: 108,
+                        lineNumber: 172,
                         columnNumber: 11
                     }, this) : null
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/RankingSection.jsx",
-                lineNumber: 79,
+                lineNumber: 143,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].pagination,
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].group,
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].groupLabel,
+                                children: "на странице"
+                            }, void 0, false, {
+                                fileName: "[project]/components/RankingSection.jsx",
+                                lineNumber: 178,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btnRow,
+                                role: "group",
+                                "aria-label": "Строк на странице",
+                                children: PER_PAGE.map((o)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        onClick: ()=>{
+                                            setPerPage(o.v);
+                                            reset();
+                                        },
+                                        className: perPage === o.v ? `${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btn} ${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btnOn}` : __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].btn,
+                                        "aria-pressed": perPage === o.v,
+                                        children: o.l
+                                    }, o.l, false, {
+                                        fileName: "[project]/components/RankingSection.jsx",
+                                        lineNumber: 181,
+                                        columnNumber: 15
+                                    }, this))
+                            }, void 0, false, {
+                                fileName: "[project]/components/RankingSection.jsx",
+                                lineNumber: 179,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/RankingSection.jsx",
+                        lineNumber: 177,
+                        columnNumber: 9
+                    }, this),
+                    pages > 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                        className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].pager,
+                        "aria-label": "Страницы рейтинга",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].pageBtn,
+                                disabled: current <= 1,
+                                onClick: ()=>setPage(current - 1),
+                                "aria-label": "Предыдущая страница",
+                                children: "‹"
+                            }, void 0, false, {
+                                fileName: "[project]/components/RankingSection.jsx",
+                                lineNumber: 199,
+                                columnNumber: 13
+                            }, this),
+                            Array.from({
+                                length: pages
+                            }, (_, i)=>i + 1).map((n)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    className: n === current ? `${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].pageBtn} ${__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].pageBtnOn}` : __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].pageBtn,
+                                    onClick: ()=>setPage(n),
+                                    "aria-current": n === current ? "page" : undefined,
+                                    children: n
+                                }, n, false, {
+                                    fileName: "[project]/components/RankingSection.jsx",
+                                    lineNumber: 209,
+                                    columnNumber: 15
+                                }, this)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                className: __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$RankingSection$2e$module$2e$scss__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].pageBtn,
+                                disabled: current >= pages,
+                                onClick: ()=>setPage(current + 1),
+                                "aria-label": "Следующая страница",
+                                children: "›"
+                            }, void 0, false, {
+                                fileName: "[project]/components/RankingSection.jsx",
+                                lineNumber: 219,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/RankingSection.jsx",
+                        lineNumber: 198,
+                        columnNumber: 11
+                    }, this) : null
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/RankingSection.jsx",
+                lineNumber: 176,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/RankingSection.jsx",
-        lineNumber: 38,
+        lineNumber: 59,
         columnNumber: 5
     }, this);
 }
-_s(RankingSection, "K0epT23ihXxOkxDqk14NIzlcHoA=");
+_s(RankingSection, "Av6AAqAn0s/KruDKtDR4A0GB+mM=");
 _c = RankingSection;
 var _c;
 __turbopack_context__.k.register(_c, "RankingSection");
@@ -885,24 +1119,29 @@ __turbopack_context__.v({
 }),"[project]/components/RankingSection.module.scss [app-client] (css module)",((__turbopack_context__) => {
 
 __turbopack_context__.v({
+  "arrow": "RankingSection-module-scss-module__UXxd5a__arrow",
   "bar": "RankingSection-module-scss-module__UXxd5a__bar",
+  "btn": "RankingSection-module-scss-module__UXxd5a__btn",
+  "btnOn": "RankingSection-module-scss-module__UXxd5a__btnOn",
+  "btnRow": "RankingSection-module-scss-module__UXxd5a__btnRow",
   "controls": "RankingSection-module-scss-module__UXxd5a__controls",
   "count": "RankingSection-module-scss-module__UXxd5a__count",
   "counters": "RankingSection-module-scss-module__UXxd5a__counters",
   "empty": "RankingSection-module-scss-module__UXxd5a__empty",
+  "filters": "RankingSection-module-scss-module__UXxd5a__filters",
+  "group": "RankingSection-module-scss-module__UXxd5a__group",
+  "groupLabel": "RankingSection-module-scss-module__UXxd5a__groupLabel",
   "input": "RankingSection-module-scss-module__UXxd5a__input",
   "list": "RankingSection-module-scss-module__UXxd5a__list",
   "meta": "RankingSection-module-scss-module__UXxd5a__meta",
   "name": "RankingSection-module-scss-module__UXxd5a__name",
+  "pageBtn": "RankingSection-module-scss-module__UXxd5a__pageBtn",
+  "pageBtnOn": "RankingSection-module-scss-module__UXxd5a__pageBtnOn",
+  "pager": "RankingSection-module-scss-module__UXxd5a__pager",
+  "pagination": "RankingSection-module-scss-module__UXxd5a__pagination",
   "rank": "RankingSection-module-scss-module__UXxd5a__rank",
   "row": "RankingSection-module-scss-module__UXxd5a__row",
   "search": "RankingSection-module-scss-module__UXxd5a__search",
-  "searchLabel": "RankingSection-module-scss-module__UXxd5a__searchLabel",
-  "sortBtn": "RankingSection-module-scss-module__UXxd5a__sortBtn",
-  "sortBtnOn": "RankingSection-module-scss-module__UXxd5a__sortBtnOn",
-  "sortBtns": "RankingSection-module-scss-module__UXxd5a__sortBtns",
-  "sortLabel": "RankingSection-module-scss-module__UXxd5a__sortLabel",
-  "sorts": "RankingSection-module-scss-module__UXxd5a__sorts",
   "tag": "RankingSection-module-scss-module__UXxd5a__tag",
   "track": "RankingSection-module-scss-module__UXxd5a__track",
   "who": "RankingSection-module-scss-module__UXxd5a__who",

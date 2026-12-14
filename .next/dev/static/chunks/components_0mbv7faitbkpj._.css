@@ -1,9 +1,7 @@
 /* [project]/components/Nav.module.scss.module.css [app-client] (css) */
 .Nav-module-scss-module__13yC3a__nav {
   z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: saturate(1.2) blur(10px);
-  backdrop-filter: saturate(1.2) blur(10px);
+  background: var(--bg);
   border-bottom: 1px solid var(--rule-strong);
   position: sticky;
   top: 0;
@@ -108,7 +106,6 @@
 }
 
 .Hero-module-scss-module__mKgCGG__masthead {
-  border-bottom: 1px solid var(--rule-strong);
   justify-content: space-between;
   align-items: baseline;
   gap: 20px;
@@ -182,7 +179,6 @@
 }
 
 .Hero-module-scss-module__mKgCGG__figureRow {
-  border-top: 1px solid var(--rule);
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   align-items: end;
   gap: 40px;
@@ -426,11 +422,27 @@
 /* [project]/components/Section.module.scss.module.css [app-client] (css) */
 .Section-module-scss-module__-mlm7q__section {
   border-top: 1px solid var(--rule-strong);
+  opacity: 0;
   grid-template-columns: 190px minmax(0, 1fr);
   gap: 40px;
-  padding: 76px 0 0;
+  padding: 76px 0 88px;
+  transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
   display: grid;
   position: relative;
+  transform: translateY(26px);
+}
+
+.Section-module-scss-module__-mlm7q__shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Section-module-scss-module__-mlm7q__section {
+    opacity: 1;
+    transition: none;
+    transform: none;
+  }
 }
 
 .Section-module-scss-module__-mlm7q__rail {
@@ -497,7 +509,7 @@
   .Section-module-scss-module__-mlm7q__section {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-    padding-top: 54px;
+    padding: 54px 0 62px;
   }
 
   .Section-module-scss-module__-mlm7q__rail {
@@ -514,7 +526,7 @@
 @media (max-width: 600px) {
   .Section-module-scss-module__-mlm7q__section {
     gap: 14px;
-    padding-top: 40px;
+    padding: 40px 0 46px;
   }
 
   .Section-module-scss-module__-mlm7q__rail {
@@ -659,7 +671,6 @@
 }
 
 .RankingSection-module-scss-module__UXxd5a__controls {
-  border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule);
   flex-wrap: wrap;
   justify-content: space-between;
@@ -676,7 +687,7 @@
   display: flex;
 }
 
-.RankingSection-module-scss-module__UXxd5a__searchLabel, .RankingSection-module-scss-module__UXxd5a__sortLabel {
+.RankingSection-module-scss-module__UXxd5a__groupLabel {
   font-family: var(--mono);
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -702,22 +713,30 @@
   outline: none;
 }
 
-.RankingSection-module-scss-module__UXxd5a__sorts {
+.RankingSection-module-scss-module__UXxd5a__filters {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 28px;
+  display: flex;
+}
+
+.RankingSection-module-scss-module__UXxd5a__group {
   flex-direction: column;
   gap: 6px;
   display: flex;
 }
 
-.RankingSection-module-scss-module__UXxd5a__sortBtns {
+.RankingSection-module-scss-module__UXxd5a__btnRow {
   flex-wrap: wrap;
   gap: 4px;
   display: flex;
 }
 
-.RankingSection-module-scss-module__UXxd5a__sortBtn {
+.RankingSection-module-scss-module__UXxd5a__btn {
   border: 1px solid var(--rule-strong);
   font-family: var(--mono);
   letter-spacing: .06em;
+  color: var(--ink-soft);
   cursor: pointer;
   background: none;
   padding: 6px 13px;
@@ -725,14 +744,24 @@
   transition: background .15s, color .15s, border-color .15s;
 }
 
-.RankingSection-module-scss-module__UXxd5a__sortBtn:hover {
+.RankingSection-module-scss-module__UXxd5a__btn:hover {
   border-color: var(--ink);
+  color: var(--ink);
 }
 
-.RankingSection-module-scss-module__UXxd5a__sortBtnOn {
+.RankingSection-module-scss-module__UXxd5a__btnOn {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
+}
+
+.RankingSection-module-scss-module__UXxd5a__btnOn:hover {
+  color: var(--bg);
+}
+
+.RankingSection-module-scss-module__UXxd5a__arrow {
+  font-size: 12px;
+  line-height: 1;
 }
 
 .RankingSection-module-scss-module__UXxd5a__counters {
@@ -752,6 +781,24 @@
   font-weight: 600;
 }
 
+.RankingSection-module-scss-module__UXxd5a__hint {
+  font-family: var(--mono);
+  letter-spacing: .03em;
+  color: var(--accent);
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  display: flex;
+}
+
+.RankingSection-module-scss-module__UXxd5a__hintIcon {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1;
+}
+
 .RankingSection-module-scss-module__UXxd5a__list {
   flex-direction: column;
   display: flex;
@@ -759,15 +806,22 @@
 
 .RankingSection-module-scss-module__UXxd5a__row {
   border-bottom: 1px solid var(--rule);
+  color: inherit;
+  cursor: pointer;
   grid-template-columns: 42px minmax(180px, 1.5fr) minmax(80px, 2.4fr) 88px;
   align-items: center;
   gap: 18px;
   padding: 12px 0;
+  text-decoration: none;
   display: grid;
 }
 
 .RankingSection-module-scss-module__UXxd5a__row:hover .RankingSection-module-scss-module__UXxd5a__bar {
   background: var(--accent);
+}
+
+.RankingSection-module-scss-module__UXxd5a__list .RankingSection-module-scss-module__UXxd5a__item:last-child .RankingSection-module-scss-module__UXxd5a__row {
+  border-bottom: 0;
 }
 
 .RankingSection-module-scss-module__UXxd5a__row:hover .RankingSection-module-scss-module__UXxd5a__name {
@@ -841,6 +895,54 @@
   font-size: 15px;
 }
 
+.RankingSection-module-scss-module__UXxd5a__pagination {
+  border-top: 1px solid var(--rule-strong);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: 20px;
+  padding-top: 16px;
+  display: flex;
+}
+
+.RankingSection-module-scss-module__UXxd5a__pager {
+  flex-wrap: wrap;
+  gap: 4px;
+  display: flex;
+}
+
+.RankingSection-module-scss-module__UXxd5a__pageBtn {
+  border: 1px solid var(--rule-strong);
+  min-width: 34px;
+  height: 34px;
+  font-family: var(--mono);
+  color: var(--ink-soft);
+  cursor: pointer;
+  background: none;
+  place-items: center;
+  padding: 0 8px;
+  font-size: 12px;
+  transition: background .15s, color .15s, border-color .15s;
+  display: grid;
+}
+
+.RankingSection-module-scss-module__UXxd5a__pageBtn:hover:not(:disabled) {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.RankingSection-module-scss-module__UXxd5a__pageBtn:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.RankingSection-module-scss-module__UXxd5a__pageBtnOn, .RankingSection-module-scss-module__UXxd5a__pageBtnOn:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
 @media (max-width: 900px) {
   .RankingSection-module-scss-module__UXxd5a__row {
     grid-template-columns: 34px minmax(0, 1fr) 74px;
@@ -869,6 +971,10 @@
     min-width: 0;
   }
 
+  .RankingSection-module-scss-module__UXxd5a__filters {
+    gap: 16px;
+  }
+
   .RankingSection-module-scss-module__UXxd5a__counters {
     flex-direction: column;
     gap: 4px;
@@ -891,6 +997,17 @@
 
   .RankingSection-module-scss-module__UXxd5a__count {
     font-size: 14px;
+  }
+
+  .RankingSection-module-scss-module__UXxd5a__pagination {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .RankingSection-module-scss-module__UXxd5a__pageBtn {
+    min-width: 32px;
+    height: 32px;
   }
 }
 

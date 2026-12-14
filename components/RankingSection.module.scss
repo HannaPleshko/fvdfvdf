@@ -10,7 +10,6 @@
   gap: 32px;
   flex-wrap: wrap;
   padding: 18px 0;
-  border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -21,8 +20,7 @@
   min-width: 260px;
 }
 
-.searchLabel,
-.sortLabel {
+.groupLabel {
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.16em;
@@ -48,37 +46,56 @@
   border-bottom-color: var(--accent);
 }
 
-.sorts {
+/* группы фильтров и настроек */
+.filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.group {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.sortBtns {
+.btnRow {
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
 }
 
-.sortBtn {
+.btn {
   border: 1px solid var(--rule-strong);
   background: transparent;
   padding: 6px 13px;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.06em;
+  color: var(--ink-soft);
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.sortBtn:hover {
+.btn:hover {
   border-color: var(--ink);
+  color: var(--ink);
 }
 
-.sortBtnOn {
+.btnOn {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
+}
+
+.btnOn:hover {
+  color: var(--bg);
+}
+
+.arrow {
+  font-size: 12px;
+  line-height: 1;
 }
 
 .counters {
@@ -98,6 +115,24 @@
   font-weight: 600;
 }
 
+.hint {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.hintIcon {
+  font-size: 12px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
 .list {
   display: flex;
   flex-direction: column;
@@ -110,10 +145,18 @@
   gap: 18px;
   padding: 12px 0;
   border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .row:hover .bar {
   background: var(--accent);
+}
+
+/* у последней строки границу убираем — разделителем служит линия пагинации */
+.list .item:last-child .row {
+  border-bottom: 0;
 }
 
 .row:hover .name {
@@ -187,6 +230,56 @@
   font-size: 15px;
 }
 
+/* пагинация */
+.pagination {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.pager {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.pageBtn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pageBtn:hover:not(:disabled) {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pageBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pageBtnOn,
+.pageBtnOn:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
 @media (max-width: 900px) {
   .row {
     grid-template-columns: 34px minmax(0, 1fr) 74px;
@@ -211,6 +304,9 @@
   .search {
     min-width: 0;
   }
+  .filters {
+    gap: 16px;
+  }
   .counters {
     flex-direction: column;
     gap: 4px;
@@ -229,5 +325,14 @@
   }
   .count {
     font-size: 14px;
+  }
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .pageBtn {
+    min-width: 32px;
+    height: 32px;
   }
 }

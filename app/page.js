@@ -24,6 +24,19 @@ export default function Page() {
   ).toFixed(0);
   const text = formats.find((f) => f.key === "textOnly");
 
+  // в клиентский компонент рейтинга историю сообщений не передаём —
+  // она нужна только на странице участника
+  const rankingLight = ranking.map((p) => ({
+    key: p.key,
+    name: p.name,
+    rank: p.rank,
+    count: p.count,
+    first: p.first,
+    firstLabel: p.firstLabel,
+    photos: p.photos,
+    isBot: p.isBot,
+  }));
+
   const TOP_QUIET = 20;
   const quiet = ranking
     .filter((p) => !p.isBot && !/Удал[её]нный аккаунт/i.test(p.name))
@@ -83,7 +96,7 @@ export default function Page() {
             </>
           }
         >
-          <RankingSection ranking={ranking} />
+          <RankingSection ranking={rankingLight} />
         </Section>
 
         <Section

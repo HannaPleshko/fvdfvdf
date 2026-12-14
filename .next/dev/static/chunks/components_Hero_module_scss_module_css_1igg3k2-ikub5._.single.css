@@ -4,7 +4,6 @@
 }
 
 .Hero-module-scss-module__mKgCGG__masthead {
-  border-bottom: 1px solid var(--rule-strong);
   justify-content: space-between;
   align-items: baseline;
   gap: 20px;
@@ -78,7 +77,6 @@
 }
 
 .Hero-module-scss-module__mKgCGG__figureRow {
-  border-top: 1px solid var(--rule);
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   align-items: end;
   gap: 40px;

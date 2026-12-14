@@ -5,7 +5,6 @@
 }
 
 .RankingSection-module-scss-module__UXxd5a__controls {
-  border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule);
   flex-wrap: wrap;
   justify-content: space-between;
@@ -22,7 +21,7 @@
   display: flex;
 }
 
-.RankingSection-module-scss-module__UXxd5a__searchLabel, .RankingSection-module-scss-module__UXxd5a__sortLabel {
+.RankingSection-module-scss-module__UXxd5a__groupLabel {
   font-family: var(--mono);
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -48,22 +47,30 @@
   outline: none;
 }
 
-.RankingSection-module-scss-module__UXxd5a__sorts {
+.RankingSection-module-scss-module__UXxd5a__filters {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 28px;
+  display: flex;
+}
+
+.RankingSection-module-scss-module__UXxd5a__group {
   flex-direction: column;
   gap: 6px;
   display: flex;
 }
 
-.RankingSection-module-scss-module__UXxd5a__sortBtns {
+.RankingSection-module-scss-module__UXxd5a__btnRow {
   flex-wrap: wrap;
   gap: 4px;
   display: flex;
 }
 
-.RankingSection-module-scss-module__UXxd5a__sortBtn {
+.RankingSection-module-scss-module__UXxd5a__btn {
   border: 1px solid var(--rule-strong);
   font-family: var(--mono);
   letter-spacing: .06em;
+  color: var(--ink-soft);
   cursor: pointer;
   background: none;
   padding: 6px 13px;
@@ -71,14 +78,24 @@
   transition: background .15s, color .15s, border-color .15s;
 }
 
-.RankingSection-module-scss-module__UXxd5a__sortBtn:hover {
+.RankingSection-module-scss-module__UXxd5a__btn:hover {
   border-color: var(--ink);
+  color: var(--ink);
 }
 
-.RankingSection-module-scss-module__UXxd5a__sortBtnOn {
+.RankingSection-module-scss-module__UXxd5a__btnOn {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
+}
+
+.RankingSection-module-scss-module__UXxd5a__btnOn:hover {
+  color: var(--bg);
+}
+
+.RankingSection-module-scss-module__UXxd5a__arrow {
+  font-size: 12px;
+  line-height: 1;
 }
 
 .RankingSection-module-scss-module__UXxd5a__counters {
@@ -98,6 +115,24 @@
   font-weight: 600;
 }
 
+.RankingSection-module-scss-module__UXxd5a__hint {
+  font-family: var(--mono);
+  letter-spacing: .03em;
+  color: var(--accent);
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  display: flex;
+}
+
+.RankingSection-module-scss-module__UXxd5a__hintIcon {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1;
+}
+
 .RankingSection-module-scss-module__UXxd5a__list {
   flex-direction: column;
   display: flex;
@@ -105,15 +140,22 @@
 
 .RankingSection-module-scss-module__UXxd5a__row {
   border-bottom: 1px solid var(--rule);
+  color: inherit;
+  cursor: pointer;
   grid-template-columns: 42px minmax(180px, 1.5fr) minmax(80px, 2.4fr) 88px;
   align-items: center;
   gap: 18px;
   padding: 12px 0;
+  text-decoration: none;
   display: grid;
 }
 
 .RankingSection-module-scss-module__UXxd5a__row:hover .RankingSection-module-scss-module__UXxd5a__bar {
   background: var(--accent);
+}
+
+.RankingSection-module-scss-module__UXxd5a__list .RankingSection-module-scss-module__UXxd5a__item:last-child .RankingSection-module-scss-module__UXxd5a__row {
+  border-bottom: 0;
 }
 
 .RankingSection-module-scss-module__UXxd5a__row:hover .RankingSection-module-scss-module__UXxd5a__name {
@@ -187,6 +229,54 @@
   font-size: 15px;
 }
 
+.RankingSection-module-scss-module__UXxd5a__pagination {
+  border-top: 1px solid var(--rule-strong);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: 20px;
+  padding-top: 16px;
+  display: flex;
+}
+
+.RankingSection-module-scss-module__UXxd5a__pager {
+  flex-wrap: wrap;
+  gap: 4px;
+  display: flex;
+}
+
+.RankingSection-module-scss-module__UXxd5a__pageBtn {
+  border: 1px solid var(--rule-strong);
+  min-width: 34px;
+  height: 34px;
+  font-family: var(--mono);
+  color: var(--ink-soft);
+  cursor: pointer;
+  background: none;
+  place-items: center;
+  padding: 0 8px;
+  font-size: 12px;
+  transition: background .15s, color .15s, border-color .15s;
+  display: grid;
+}
+
+.RankingSection-module-scss-module__UXxd5a__pageBtn:hover:not(:disabled) {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.RankingSection-module-scss-module__UXxd5a__pageBtn:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.RankingSection-module-scss-module__UXxd5a__pageBtnOn, .RankingSection-module-scss-module__UXxd5a__pageBtnOn:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
 @media (max-width: 900px) {
   .RankingSection-module-scss-module__UXxd5a__row {
     grid-template-columns: 34px minmax(0, 1fr) 74px;
@@ -215,6 +305,10 @@
     min-width: 0;
   }
 
+  .RankingSection-module-scss-module__UXxd5a__filters {
+    gap: 16px;
+  }
+
   .RankingSection-module-scss-module__UXxd5a__counters {
     flex-direction: column;
     gap: 4px;
@@ -237,6 +331,17 @@
 
   .RankingSection-module-scss-module__UXxd5a__count {
     font-size: 14px;
+  }
+
+  .RankingSection-module-scss-module__UXxd5a__pagination {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .RankingSection-module-scss-module__UXxd5a__pageBtn {
+    min-width: 32px;
+    height: 32px;
   }
 }
 

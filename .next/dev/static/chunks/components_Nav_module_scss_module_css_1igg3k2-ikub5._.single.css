@@ -1,9 +1,7 @@
 /* [project]/components/Nav.module.scss.module.css [app-client] (css) */
 .Nav-module-scss-module__13yC3a__nav {
   z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: saturate(1.2) blur(10px);
-  backdrop-filter: saturate(1.2) blur(10px);
+  background: var(--bg);
   border-bottom: 1px solid var(--rule-strong);
   position: sticky;
   top: 0;

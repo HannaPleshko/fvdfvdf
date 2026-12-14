@@ -1,11 +1,27 @@
 /* [project]/components/Section.module.scss.module.css [app-client] (css) */
 .Section-module-scss-module__-mlm7q__section {
   border-top: 1px solid var(--rule-strong);
+  opacity: 0;
   grid-template-columns: 190px minmax(0, 1fr);
   gap: 40px;
-  padding: 76px 0 0;
+  padding: 76px 0 88px;
+  transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
   display: grid;
   position: relative;
+  transform: translateY(26px);
+}
+
+.Section-module-scss-module__-mlm7q__shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Section-module-scss-module__-mlm7q__section {
+    opacity: 1;
+    transition: none;
+    transform: none;
+  }
 }
 
 .Section-module-scss-module__-mlm7q__rail {
@@ -72,7 +88,7 @@
   .Section-module-scss-module__-mlm7q__section {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-    padding-top: 54px;
+    padding: 54px 0 62px;
   }
 
   .Section-module-scss-module__-mlm7q__rail {
@@ -89,7 +105,7 @@
 @media (max-width: 600px) {
   .Section-module-scss-module__-mlm7q__section {
     gap: 14px;
-    padding-top: 40px;
+    padding: 40px 0 46px;
   }
 
   .Section-module-scss-module__-mlm7q__rail {
