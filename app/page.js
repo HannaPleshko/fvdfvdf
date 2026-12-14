@@ -23,12 +23,14 @@ export default function Page() {
   ).toFixed(0);
   const text = formats.find((f) => f.key === "textOnly");
 
+  const TOP_QUIET = 20;
   const quiet = ranking
     .filter((p) => !p.isBot && !/Удал[её]нный аккаунт/i.test(p.name))
     .sort((a, b) => a.count - b.count || a.last.localeCompare(b.last))
-    .filter((p) => p.count <= 20);
+    .slice(0, TOP_QUIET);
   const quietSingle = quiet.filter((p) => p.count === 1).length;
   const quietSum = quiet.reduce((a, p) => a + p.count, 0);
+  const quietMax = quiet.length ? quiet[quiet.length - 1].count : 0;
 
   return (
     <>
@@ -78,10 +80,12 @@ export default function Page() {
           title="Кто почти не оставил следа"
           lead={
             <>
-              {quietSingle} участников написали за весь год ровно одно сообщение и
-              исчезли, ещё {quiet.length} не вышли за пределы двадцати. Вместе это{" "}
+              Двадцать самых незаметных голосов чата: {quietSingle} из них
+              написали за весь год ровно одно сообщение и исчезли, а самый
+              «разговорчивый» в этом списке осилил лишь {quietMax}. Вместе это{" "}
               {nf.format(quietSum)} сообщений — капля в океане из{" "}
-              {nf.format(summary.messages)}. Ниже — их последнее слово в чате.
+              {nf.format(summary.messages)}. Нажмите на имя, чтобы прочитать всё,
+              что человек написал, — с датами.
             </>
           }
         >

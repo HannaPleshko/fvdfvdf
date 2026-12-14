@@ -1,22 +1,115 @@
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.list {
+.wrap {
   display: flex;
   flex-direction: column;
+  gap: 34px;
+}
+
+/* ── вступление со сводными цифрами ── */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 28px 30px;
+}
+
+.introLabel {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1.5;
+}
+
+.introBig {
+  font-family: var(--serif);
+  font-size: 76px;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 8px 0 14px;
+}
+
+.introNote {
+  max-width: 46ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.introNote b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.introStats {
+  display: flex;
+  flex-direction: column;
+}
+
+.introStats li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 14px;
+  border-top: 1px solid var(--rule);
+  padding: 12px 0;
+}
+
+.introStats li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.introStats b {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.introStats span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── список ── */
+.list {
   border-top: 1px solid var(--rule-strong);
+}
+
+.item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.itemOpen {
+  background: var(--surface);
 }
 
 .row {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 40px minmax(0, 1fr) 30px;
+  align-items: start;
   gap: 16px;
+  width: 100%;
   padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.itemOpen .row {
+  padding-bottom: 12px;
+}
+
+.row:hover {
+  background: var(--surface);
 }
 
 .rank {
@@ -28,6 +121,8 @@
 }
 
 .body {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
@@ -52,7 +147,7 @@
   white-space: nowrap;
 }
 
-.quote {
+.preview {
   margin-top: 9px;
   padding-left: 14px;
   border-left: 2px solid var(--accent);
@@ -68,110 +163,141 @@
   font-style: italic;
 }
 
-.meta {
-  margin-top: 8px;
+/* индикатор «+» → «×» */
+.toggle {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  transition: transform 0.2s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.toggle::before,
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: var(--muted);
+  transform: translate(-50%, -50%);
+}
+
+.toggle::before {
+  width: 10px;
+  height: 1px;
+}
+
+.toggle::after {
+  width: 1px;
+  height: 10px;
+}
+
+.row:hover .toggle {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.row:hover .toggle::before,
+.row:hover .toggle::after {
+  background: var(--accent);
+}
+
+.toggleOpen {
+  transform: rotate(45deg);
+  border-color: var(--accent);
+}
+
+.toggleOpen::before,
+.toggleOpen::after {
+  background: var(--accent);
+}
+
+/* ── раскрытая переписка ── */
+.history {
+  padding: 16px 0 22px 56px;
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.historyMeta {
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.03em;
   color: var(--faint);
 }
 
-.side {
+.msgs {
+  margin-top: 14px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  position: sticky;
-  top: 24px;
+  border-left: 1px solid var(--rule);
 }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  padding: 22px;
+.msg {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  gap: 18px;
+  padding: 9px 0 9px 18px;
+  border-top: 1px solid var(--rule);
 }
 
-.cardTitle {
+.msg:first-child {
+  border-top: none;
+}
+
+.msgDate {
   font-family: var(--mono);
   font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--faint);
+  padding-top: 2px;
 }
 
-.cardBig {
-  font-family: var(--serif);
-  font-size: 64px;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  margin: 6px 0 14px;
-}
-
-.cardNote {
-  font-size: 13.5px;
+.msgText {
+  font-size: 14.5px;
   line-height: 1.55;
   color: var(--ink-soft);
-}
-
-.cardNote b {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.cardRows {
-  margin-top: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.cardRows li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--ink-soft);
-  border-top: 1px solid var(--rule);
-  padding-top: 9px;
-}
-
-.cardRows b {
-  margin-left: auto;
-  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 900px) {
-  .grid {
+  .intro {
     grid-template-columns: minmax(0, 1fr);
-    gap: 34px;
+    gap: 24px;
+    padding: 24px;
   }
-  .side {
-    position: static;
+  .introBig {
+    font-size: 62px;
   }
 }
 
 @media (max-width: 600px) {
+  .introStats li {
+    padding: 10px 0;
+  }
   .row {
-    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-columns: 30px minmax(0, 1fr) 24px;
     gap: 12px;
     padding: 14px 0;
-  }
-  .rank {
-    padding-top: 2px;
   }
   .name {
     font-size: 15px;
   }
-  .quote {
+  .preview {
     font-size: 15.5px;
     padding-left: 11px;
     margin-top: 8px;
   }
-  .card {
-    padding: 18px;
+  .history {
+    padding-left: 30px;
+    padding-right: 4px;
   }
-  .cardBig {
-    font-size: 52px;
+  .msg {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .msgDate {
+    padding-top: 0;
   }
 }

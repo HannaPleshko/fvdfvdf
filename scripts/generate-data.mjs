@@ -12,6 +12,9 @@ const EXPORT_DIR =
   process.argv[2] ||
   path.join(projectRoot, '..', 'ChatExport_Детки 🌿 весна 2026 РБ');
 const OUT = path.join(projectRoot, 'data', 'chat.json');
+// для участников с небольшим числом сообщений сохраняем полную историю —
+// она нужна секции «Кто почти не оставил следа»
+const HISTORY_LIMIT = 40;
 
 const MONTHS = { 'января':1,'февраля':2,'марта':3,'апреля':4,'мая':5,'июня':6,'июля':7,'августа':8,'сентября':9,'октября':10,'ноября':11,'декабря':12 };
 const MGEN = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -185,6 +188,15 @@ for (const [name, list] of byName) {
   for (const [id, ms] of finalSegs) {
     const s = ms.slice().sort((a, b) => tsKey(a.ts).localeCompare(tsKey(b.ts)));
     const lastMsg = s[s.length - 1];
+    const history = s.length <= HISTORY_LIMIT
+      ? s.map((m) => ({
+          label: `${fmtD(m.ts)}, ${pad(m.ts.h)}:${pad(m.ts.mi)}`,
+          date: m.ts.dateKey,
+          weekday: WD[m.ts ? dow(m.ts) : 0],
+          text: cut(m.text || mediaLabel(m), 320),
+          isMedia: !m.text,
+        }))
+      : null;
     persons.push({
       name, id, key: id ? `id:${id}` : `name:${name}`, count: s.length,
       first: isoOf(s[0].ts), last: isoOf(lastMsg.ts),
@@ -194,6 +206,7 @@ for (const [name, list] of byName) {
       lastIsMedia: !lastMsg.text,
       photos: s.reduce((a, m) => a + m.photoCount, 0),
       isBot: /bot$/i.test(name),
+      history,
     });
   }
 }
