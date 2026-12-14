@@ -232,8 +232,12 @@
   border-right: 1px solid var(--rule);
   flex-direction: column;
   gap: 3px;
-  padding: 20px 22px 24px 0;
+  padding: 20px 22px 24px;
   display: flex;
+}
+
+.Hero-module-scss-module__mKgCGG__fact:first-child {
+  padding-left: 0;
 }
 
 .Hero-module-scss-module__mKgCGG__fact:last-child {
@@ -278,6 +282,10 @@
 
   .Hero-module-scss-module__mKgCGG__facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .Hero-module-scss-module__mKgCGG__fact:nth-child(odd) {
+    padding-left: 0;
   }
 
   .Hero-module-scss-module__mKgCGG__fact:nth-child(2n) {
@@ -327,7 +335,7 @@
   }
 
   .Hero-module-scss-module__mKgCGG__fact {
-    padding: 15px 14px 18px 0;
+    padding: 15px 14px 18px;
   }
 
   .Hero-module-scss-module__mKgCGG__factValue {

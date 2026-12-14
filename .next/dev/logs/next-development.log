@@ -204,3 +204,7 @@
 {"timestamp":"00:12:05.020","source":"Browser","level":"ERROR","message":"./components/DormantSection.jsx:1:1\nError: Module not found: Can't resolve './DormantSection.module.scss'\n> 1 | import s from \"./DormantSection.module.scss\";\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  2 |\n  3 | const nf = new Intl.NumberFormat(\"ru-RU\");\n  4 |\n\nImport trace:\n  Server Component:\n    ./components/DormantSection.jsx\n    ./app/page.js\n\nhttps://nextjs.org/docs/messages/module-not-found "}
 {"timestamp":"00:12:05.020","source":"Server","level":"ERROR","message":"[browser] \"./components/DormantSection.jsx:1:1\\nError: Module not found: Can't resolve './DormantSection.module.scss'\\n> 1 | import s from \\\"./DormantSection.module.scss\\\";\\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  2 |\\n  3 | const nf = new Intl.NumberFormat(\\\"ru-RU\\\");\\n  4 |\\n\\nImport trace:\\n  Server Component:\\n    ./components/DormantSection.jsx\\n    ./app/page.js\\n\\nhttps://nextjs.org/docs/messages/module-not-found\" \"\""}
 {"timestamp":"00:12:11.099","source":"Server","level":"LOG","message":"✓ Compiled in 19ms"}
+{"timestamp":"00:16:35.942","source":"Server","level":"LOG","message":"✓ Compiled in 8ms"}
+{"timestamp":"00:19:26.790","source":"Server","level":"LOG","message":"✓ Compiled in 20ms"}
+{"timestamp":"00:19:32.043","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:19:36.094","source":"Server","level":"LOG","message":"✓ Compiled in 27ms"}

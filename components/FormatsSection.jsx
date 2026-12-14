@@ -93,7 +93,7 @@ export default function FormatsSection({ formats, summary }) {
                   <span
                     className={s.miniBar}
                     style={{
-                      width: `${Math.max((f.count / max) * 100, 0.8)}%`,
+                      width: `${Math.min(Math.max((f.count / max) * 100, 0.8), 100)}%`,
                       background: COLORS[f.key],
                     }}
                   />
