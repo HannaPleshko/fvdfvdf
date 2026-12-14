@@ -147,17 +147,6 @@
   white-space: nowrap;
 }
 
-.preview {
-  margin-top: 9px;
-  padding-left: 14px;
-  border-left: 2px solid var(--accent);
-  font-family: var(--serif);
-  font-size: 16.5px;
-  font-style: italic;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
 .media {
   color: var(--muted);
   font-style: italic;
@@ -283,11 +272,6 @@
   }
   .name {
     font-size: 15px;
-  }
-  .preview {
-    font-size: 15.5px;
-    padding-left: 11px;
-    margin-top: 8px;
   }
   .history {
     padding-left: 30px;

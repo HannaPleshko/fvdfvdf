@@ -62,13 +62,6 @@ export default function InactiveSection({ quiet, summary }) {
                       {nf.format(p.count)} сообщ.
                     </span>
                   </span>
-                  <span className={s.preview}>
-                    {p.lastIsMedia ? (
-                      <span className={s.media}>{p.lastText}</span>
-                    ) : (
-                      <>«{p.lastText}»</>
-                    )}
-                  </span>
                 </span>
                 <span className={open ? s.toggle + " " + s.toggleOpen : s.toggle} aria-hidden="true" />
               </button>

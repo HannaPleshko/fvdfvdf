@@ -4,8 +4,9 @@ const LINKS = [
   ["summary", "01", "Сводка"],
   ["ranking", "02", "Рейтинг"],
   ["quiet", "03", "Тихие"],
-  ["formats", "04", "Форматы"],
-  ["peaks", "05", "Пики"],
+  ["dormant", "04", "Замолчали"],
+  ["formats", "05", "Форматы"],
+  ["peaks", "06", "Пики"],
 ];
 
 export default function Nav() {

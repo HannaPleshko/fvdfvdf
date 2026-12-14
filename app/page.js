@@ -6,6 +6,7 @@ import { Section } from "@/components/Section";
 import SummaryGrid from "@/components/SummaryGrid";
 import RankingSection from "@/components/RankingSection";
 import InactiveSection from "@/components/InactiveSection";
+import DormantSection from "@/components/DormantSection";
 import FormatsSection from "@/components/FormatsSection";
 import PeaksSection from "@/components/PeaksSection";
 
@@ -31,6 +32,18 @@ export default function Page() {
   const quietSingle = quiet.filter((p) => p.count === 1).length;
   const quietSum = quiet.reduce((a, p) => a + p.count, 0);
   const quietMax = quiet.length ? quiet[quiet.length - 1].count : 0;
+
+  // «замолчавшие»: активные участники, которые давно не пишут в чат
+  const endTs = Math.max(...ranking.map((p) => Date.parse(p.last)));
+  const dormant = ranking
+    .filter((p) => !p.isBot && !/Удал[её]нный аккаунт/i.test(p.name))
+    .map((p) => ({
+      ...p,
+      idleDays: Math.round((endTs - Date.parse(p.last)) / 86400000),
+    }))
+    .filter((p) => p.count >= 100 && p.idleDays >= 60)
+    .sort((a, b) => b.idleDays - a.idleDays || b.count - a.count);
+  const dormMax = dormant[0];
 
   return (
     <>
@@ -93,8 +106,26 @@ export default function Page() {
         </Section>
 
         <Section
-          id="formats"
+          id="dormant"
           index="04"
+          eyebrow="Ушли в тишину"
+          title="Замолчали, хотя писали много"
+          lead={
+            <>
+              Бывает наоборот: счётчик сообщений давно перевалил за сотню — а
+              человека в чате не слышно уже несколько месяцев. {dormant.length}{" "}
+              таких участников; дольше всех молчит {dormMax.name} —
+              последнее сообщение ещё {dormMax.lastLabel}, это{" "}
+              {nf.format(dormMax.idleDays)} дней назад.
+            </>
+          }
+        >
+          <DormantSection dormant={dormant} />
+        </Section>
+
+        <Section
+          id="formats"
+          index="05"
           eyebrow="Форматы контента"
           title="Из чего состоит разговор"
           lead={
@@ -112,7 +143,7 @@ export default function Page() {
 
         <Section
           id="peaks"
-          index="05"
+          index="06"
           eyebrow="Пики активности"
           title="Ритм: когда здесь говорят"
           lead={
